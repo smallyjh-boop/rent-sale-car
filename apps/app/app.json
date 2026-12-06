@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Thai Rental",
+    "slug": "thai-rental",
+    "scheme": "thaidental",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "co.th.rentalplatform.app"
+    },
+    "android": {
+      "package": "co.th.rentalplatform.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-camera",
+      "expo-image-picker",
+      "expo-location",
+      "expo-notifications"
+    ]
+  }
+}

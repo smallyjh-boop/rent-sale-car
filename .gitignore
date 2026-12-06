@@ -1,0 +1,54 @@
+# 依赖
+node_modules/
+.pnpm-store/
+.pnpm-virtual/
+.pnpm-store-d/
+
+# 构建产物
+.next/
+dist/
+build/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# 环境变量（敏感信息，绝不提交）
+.env
+.env.local
+.env*.local
+!.env.example
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 测试覆盖
+coverage/
+.nyc_output/
+
+# Supabase 本地
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# 临时文件
+*.tmp
+_t*.cjs
+_t*.root
+_biztest.*
+_paytest.*
+_finaltest.*
+.test-build/
