@@ -1,0 +1,8 @@
+chore: polish repo for GitHub presentation
+
+- Rewrite README with full project docs, badges, architecture
+- Add MIT LICENSE
+- Add GitHub Actions CI (typecheck + build)
+- Add CONTRIBUTING.md
+- Add .editorconfig and .nvmrc
+- Move reports into docs/ directory
