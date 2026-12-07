@@ -52,3 +52,7 @@ _biztest.*
 _paytest.*
 _finaltest.*
 .test-build/
+
+# 提交临时文件
+_msg.txt
+_commitmsg.txt
