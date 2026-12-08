@@ -56,3 +56,10 @@ _finaltest.*
 # 提交临时文件
 _msg.txt
 _commitmsg.txt
+
+# 测试临时文件
+_compile.cjs
+_compile.root
+_testrun.cjs
+_testrun.root
+.test-build/
