@@ -23,7 +23,9 @@ export default function MerchantVehiclesPage() {
         <div className="mx-auto max-w-5xl px-4 py-4 flex justify-between items-center">
           <h1 className="text-lg font-bold">车队管理</h1>
           <div className="flex gap-2">
-            <div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => router.push('/availability')}>库存日历</Button><Button variant="outline" size="sm" onClick={() => router.push('/settlements')}>结算</Button><Button variant="outline" size="sm" onClick={() => router.push('/commissions')}>佣金</Button><Button variant="outline" size="sm" onClick={() => router.push('/credits')}>额度</Button><Button variant="outline" size="sm" onClick={() => router.push('/')}>首页</Button></div>
+            <div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => router.push('/availability')}>库存日历</Button><Button variant="outline" size="sm" onClick={() => router.push('/settlements')}>结算</Button><Button variant="outline" size="sm" onClick={() => router.push('/commissions')}>佣金</Button><Button variant="outline" size="sm" onClick={() => router.push('/credits')}>额度</Button>
+            <Button variant="outline" size="sm" onClick={() => router.push('/reviews')}>评价</Button>
+            <Button variant="outline" size="sm" onClick={() => router.push('/')}>首页</Button></div>
             <Button size="sm" onClick={() => router.push('/vehicles/new')}>+ 添加车辆</Button>
           </div>
         </div>

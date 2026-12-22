@@ -49,6 +49,7 @@ export default function CommissionsPage() {
           <h1 className="text-lg font-bold">佣金台账</h1>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => router.push('/settlements')}>结算</Button>
+            <Button variant="outline" size="sm" onClick={() => router.push('/reviews')}>评价</Button>
             <Button variant="outline" size="sm" onClick={() => router.push('/vehicles')}>车队</Button>
           </div>
         </div>

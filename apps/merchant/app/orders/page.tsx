@@ -37,6 +37,7 @@ export default function MerchantOrdersPage() {
           <h1 className="text-lg font-bold">订单管理</h1>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => router.push('/vehicles')}>车队</Button>
+            <Button variant="outline" size="sm" onClick={() => router.push('/reviews')}>评价</Button>
             <Button variant="outline" size="sm" onClick={() => router.push('/')}>首页</Button>
           </div>
         </div>
