@@ -7,6 +7,38 @@ import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@repo/u
 import { formatTHB, calcDays, calcRentalPrice } from '@repo/shared';
 import type { Vehicle, Merchant } from '@repo/database';
 
+interface VehicleReview {
+  id: string;
+  rating_vehicle: number | null;
+  rating_service: number | null;
+  rating_overall: number;
+  comment: string | null;
+  reply: string | null;
+  replied_at: string | null;
+  images: string[];
+  created_at: string;
+  users: { full_name: string; avatar_url: string | null } | null;
+}
+
+interface ReviewData {
+  reviews: VehicleReview[];
+  pagination: { page: number; limit: number; total: number; hasMore: boolean };
+  average: number;
+  distribution: Record<string, number>;
+  merchantRating: number;
+  merchantReviewCount: number;
+}
+
+function Stars({ value }: { value: number }) {
+  const n = Math.round(value);
+  return (
+    <span className="text-yellow-500">
+      {'★'.repeat(n)}
+      <span className="text-slate-300">{'★'.repeat(5 - n)}</span>
+    </span>
+  );
+}
+
 export default function VehicleDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -18,6 +50,9 @@ export default function VehicleDetailPage() {
   const [pickupDate, setPickupDate] = useState(sp.get('pickupDate') ?? '');
   const [returnDate, setReturnDate] = useState(sp.get('returnDate') ?? '');
   const [booking, setBooking] = useState(false);
+  const [reviewData, setReviewData] = useState<ReviewData | null>(null);
+  const [reviewPage, setReviewPage] = useState(1);
+  const [reviewLoading, setReviewLoading] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -25,6 +60,14 @@ export default function VehicleDetailPage() {
       .then(d => { setVehicle(d); setLoading(false); })
       .catch(e => { console.error(e); setLoading(false); });
   }, [id]);
+
+  useEffect(() => {
+    setReviewLoading(true);
+    apiFetch<ReviewData>(`/vehicles/${id}/reviews?page=${reviewPage}&limit=5`)
+      .then(d => setReviewData(d))
+      .catch(() => {})
+      .finally(() => setReviewLoading(false));
+  }, [id, reviewPage]);
 
   const days = pickupDate && returnDate ? calcDays(new Date(pickupDate), new Date(returnDate)) : 0;
   const subtotal = vehicle && days > 0
@@ -100,6 +143,79 @@ export default function VehicleDetailPage() {
                 </div>
               </div>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <CardTitle>用户评价</CardTitle>
+              {reviewData && (
+                <div className="text-right">
+                  <div className="flex items-center gap-2 justify-end">
+                    <Stars value={reviewData.average} />
+                    <span className="font-semibold">{reviewData.average.toFixed(1)}</span>
+                  </div>
+                  <p className="text-xs text-slate-400">{reviewData.pagination.total} 条评价</p>
+                </div>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {reviewLoading && !reviewData ? (
+              <p className="text-sm text-slate-500">加载评价中...</p>
+            ) : !reviewData || reviewData.reviews.length === 0 ? (
+              <p className="text-sm text-slate-500">暂无评价</p>
+            ) : (
+              <>
+                <div className="space-y-4">
+                  {reviewData.reviews.map(r => (
+                    <div key={r.id} className="border-b last:border-0 pb-4 last:pb-0">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <p className="font-medium text-sm">{r.users?.full_name ?? '匿名用户'}</p>
+                          <p className="text-xs text-slate-400">{r.created_at.slice(0, 10)}</p>
+                        </div>
+                        <Stars value={Number(r.rating_overall)} />
+                      </div>
+                      {r.comment && (
+                        <p className="text-sm text-slate-700 mt-2 whitespace-pre-wrap">{r.comment}</p>
+                      )}
+                      {r.reply && (
+                        <div className="mt-2 rounded-lg bg-slate-50 border-l-2 border-brand-500 p-3">
+                          <p className="text-xs font-medium text-slate-500 mb-1">商家回复</p>
+                          <p className="text-sm text-slate-700 whitespace-pre-wrap">{r.reply}</p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {reviewData.pagination.total > reviewData.pagination.limit && (
+                  <div className="flex justify-center gap-4 pt-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={reviewPage <= 1 || reviewLoading}
+                      onClick={() => setReviewPage(p => p - 1)}
+                    >
+                      上一页
+                    </Button>
+                    <span className="py-2 text-sm text-slate-500">
+                      {reviewPage} / {Math.ceil(reviewData.pagination.total / reviewData.pagination.limit)}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={!reviewData.pagination.hasMore || reviewLoading}
+                      onClick={() => setReviewPage(p => p + 1)}
+                    >
+                      下一页
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
           </CardContent>
         </Card>
 
